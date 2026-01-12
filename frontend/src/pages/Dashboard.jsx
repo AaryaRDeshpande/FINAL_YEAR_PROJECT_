@@ -7,6 +7,8 @@ import HistoryList from '../components/HistoryList.jsx'
 import TestDocuments from '../components/TestDocuments.jsx'
 import LoadingSpinner from '../components/LoadingSpinner.jsx'
 import KnowledgeGraph from '../components/KnowledgeGraph.jsx'
+import CategorizedSummary from '../components/CategorizedSummary.jsx'
+import FeatureDemo from '../components/FeatureDemo.jsx'
 import { uploadDocument, processDocument, getDocument, listDocuments, deleteDocument } from '../api/client.js'
 
 export default function Dashboard() {
@@ -16,6 +18,7 @@ export default function Dashboard() {
   const [doc, setDoc] = useState(null)
   const [status, setStatus] = useState('idle')
   const [message, setMessage] = useState('')
+  const [activeTab, setActiveTab] = useState('upload')
 
   // Check authentication
   useEffect(() => {
@@ -95,42 +98,99 @@ export default function Dashboard() {
           <div className="badge">{status}</div>
         </div>
 
-        <div className="grid">
-          <div className="card">
-            <h3 style={{ marginBottom: '20px', fontSize: '1.2rem', fontWeight: '600' }}>Upload Document</h3>
-            <Dropzone onFileSelected={onFileSelected} disabled={disableUpload} />
-            {(status === 'uploading' || status === 'processing') && (
-              <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'center' }}>
-                <LoadingSpinner 
-                  size="medium" 
-                  text={status === 'uploading' ? 'Uploading...' : 'Processing...'}
-                />
-              </div>
-            )}
-            {message && (
-              <div className={`status-message ${status === 'error' ? 'error' : ''}`} style={{marginTop: 16}}>
-                {message}
-              </div>
-            )}
-          </div>
-          <HistoryList items={history} onSelect={(id)=>setSelectedId(id)} onDelete={handleDeleteDocument} />
+        {/* Navigation Tabs */}
+        <div className="dashboard-tabs">
+          <button 
+            className={`tab-button ${activeTab === 'upload' ? 'active' : ''}`}
+            onClick={() => setActiveTab('upload')}
+          >
+            📄 Upload & Process
+          </button>
+          <button 
+            className={`tab-button ${activeTab === 'analysis' ? 'active' : ''}`}
+            onClick={() => setActiveTab('analysis')}
+          >
+            📊 Document Analysis
+          </button>
+          <button 
+            className={`tab-button ${activeTab === 'features' ? 'active' : ''}`}
+            onClick={() => setActiveTab('features')}
+          >
+            🚀 AI Features Demo
+          </button>
         </div>
 
-        <div style={{height: 32}} />
+        {/* Upload Tab */}
+        {activeTab === 'upload' && (
+          <>
+            <div className="grid">
+              <div className="card">
+                <h3 style={{ marginBottom: '20px', fontSize: '1.2rem', fontWeight: '600' }}>Upload Document</h3>
+                <Dropzone onFileSelected={onFileSelected} disabled={disableUpload} />
+                {(status === 'uploading' || status === 'processing') && (
+                  <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'center' }}>
+                    <LoadingSpinner 
+                      size="medium" 
+                      text={status === 'uploading' ? 'Uploading...' : 'Processing...'}
+                    />
+                  </div>
+                )}
+                {message && (
+                  <div className={`status-message ${status === 'error' ? 'error' : ''}`} style={{marginTop: 16}}>
+                    {message}
+                  </div>
+                )}
+              </div>
+              <HistoryList items={history} onSelect={(id)=>setSelectedId(id)} onDelete={handleDeleteDocument} />
+            </div>
 
-        <TestDocuments onDocumentSelected={onFileSelected} disabled={disableUpload} />
+            <div style={{height: 32}} />
 
-        <div style={{height: 32}} />
+            <TestDocuments onDocumentSelected={onFileSelected} disabled={disableUpload} />
 
-        <KnowledgeGraph document={doc} entities={doc?.entities || []} />
+            <div style={{height: 32}} />
 
-        <div style={{height: 32}} />
+            <ComparisonView original={doc?.originalText} simplified={doc?.simplifiedText} />
 
-        <ComparisonView original={doc?.originalText} simplified={doc?.simplifiedText} />
+            <div style={{height: 32}} />
 
-        <div style={{height: 32}} />
+            <EntityList entities={doc?.entities || []} />
+          </>
+        )}
 
-        <EntityList entities={doc?.entities || []} />
+        {/* Analysis Tab */}
+        {activeTab === 'analysis' && (
+          <>
+            {doc ? (
+              <>
+                <CategorizedSummary 
+                  originalText={doc?.originalText} 
+                  simplifiedText={doc?.simplifiedText} 
+                />
+                <div style={{height:24}} />
+                <KnowledgeGraph documentData={doc} />
+              </>
+            ) : (
+              <div className="card">
+                <div className="empty-state">
+                  <h3>No Document Selected</h3>
+                  <p>Please upload a document or select one from your history to view detailed analysis.</p>
+                  <button 
+                    className="btn" 
+                    onClick={() => setActiveTab('upload')}
+                  >
+                    Upload Document
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Features Demo Tab */}
+        {activeTab === 'features' && (
+          <FeatureDemo documentData={doc} />
+        )}
       </div>
     </div>
   )

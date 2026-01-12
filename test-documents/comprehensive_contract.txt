@@ -1,0 +1,65 @@
+SOFTWARE DEVELOPMENT AND LICENSING AGREEMENT
+
+This Software Development and Licensing Agreement ("Agreement") is entered into on January 15, 2024, between TechCorp Solutions Inc., a Delaware corporation with offices at 123 Business Park Drive, San Francisco, CA 94105 ("Company"), and InnovateSoft LLC, a California limited liability company with offices at 456 Innovation Way, Palo Alto, CA 94301 ("Developer").
+
+1. PROJECT SCOPE
+The Developer agrees to develop a comprehensive Customer Relationship Management (CRM) system for the Company. The system shall include the following features:
+- Customer database management
+- Sales tracking and analytics
+- Email marketing automation
+- Lead generation tools
+- Mobile application interface
+- Integration with third-party services
+- Advanced reporting dashboard
+
+2. FINANCIAL TERMS
+The total project cost is $150,000, payable as follows:
+- $50,000 upon contract execution
+- $50,000 upon completion of Phase 1 (Database Design)
+- $50,000 upon final delivery and acceptance
+
+All payments are due within 30 days of invoice receipt. The Developer is responsible for all taxes and expenses related to the project.
+
+3. TIMELINE AND DELIVERABLES
+The project shall be completed within 90 days from the contract start date. Key milestones include:
+- Phase 1: Database Design (30 days)
+- Phase 2: Core Development (45 days)
+- Phase 3: Testing and Deployment (15 days)
+
+Deliverables include:
+- Complete source code with documentation
+- User manual and administrator guide
+- Installation and deployment instructions
+- Post-delivery support and training
+
+4. INTELLECTUAL PROPERTY RIGHTS
+All work product created under this Agreement shall be considered "work made for hire" and shall be owned exclusively by the Company. The Developer hereby assigns all rights, title, and interest in and to the work product to the Company.
+
+The Developer warrants that the work product will not infringe upon any third-party intellectual property rights. The Company shall own all deliverables and any modifications or enhancements thereto.
+
+5. CONFIDENTIALITY
+Both parties agree to maintain the confidentiality of all non-public information disclosed during the course of this Agreement. This obligation shall survive for a period of 5 years after the termination of this Agreement.
+
+Neither party shall disclose confidential information to third parties without the prior written consent of the disclosing party, except as required by law.
+
+6. WARRANTIES AND LIABILITY
+The Developer warrants that the deliverables will be free from defects in materials and workmanship for a period of 1 year from delivery. The Developer's liability shall be limited to the total contract value.
+
+The Company's sole remedy for any breach of warranty shall be the correction of defects or, at the Developer's option, a refund of the portion of the contract price attributable to the defective deliverables.
+
+7. TERMINATION
+Either party may terminate this Agreement with 30 days written notice. Upon termination, the Company shall pay for all work completed and accepted up to the date of termination.
+
+8. GOVERNING LAW AND DISPUTE RESOLUTION
+This Agreement shall be governed by the laws of the State of California. Any disputes arising under this Agreement shall be resolved through binding arbitration in accordance with the rules of the American Arbitration Association.
+
+9. GENERAL PROVISIONS
+This Agreement constitutes the entire agreement between the parties and supersedes all prior negotiations, representations, or agreements. Any modifications must be in writing and signed by both parties.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.
+
+TechCorp Solutions Inc.                    InnovateSoft LLC
+By: _________________________              By: _________________________
+Name: John Smith                           Name: Sarah Johnson
+Title: Chief Technology Officer            Title: Managing Partner
+Date: _________________________            Date: _________________________
